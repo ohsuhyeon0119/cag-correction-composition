@@ -1,0 +1,79 @@
+rows: 4200 | pairs: 300 | complete in all conditions: 300 | passing the pair-level screen: 177 (59.0%)
+
+ALL COMPLETE PAIRS, n=300
+condition hop      correct      stale irrelevant     bridge      other
+rebuild   1hop       99.0%       0.0%       0.0%       0.3%       0.7%
+rebuild   2hop       59.7%       0.0%       0.0%      17.3%      23.0%
+padding   1hop       98.7%       0.0%       0.0%       0.3%       1.0%
+padding   2hop       53.7%       0.0%       0.0%      27.0%      19.3%
+R0        1hop       98.7%       0.0%       1.0%       0.0%       0.3%
+R0        2hop       35.0%       0.0%      25.0%      29.0%      11.0%
+R1        1hop      100.0%       0.0%       0.0%       0.0%       0.0%
+R1        2hop       75.3%       6.7%       1.7%      12.3%       4.0%
+R4        1hop       95.3%       4.7%       0.0%       0.0%       0.0%
+R4        2hop       35.7%      40.7%       2.7%      15.7%       5.3%
+R16       1hop       93.7%       6.3%       0.0%       0.0%       0.0%
+R16       2hop       23.0%      52.0%       1.7%      17.7%       5.7%
+R32       1hop       98.7%       1.0%       0.0%       0.0%       0.3%
+R32       2hop       46.3%      35.3%       0.0%      13.0%       5.3%
+
+SCREENED PAIRS (main analysis), n=177
+condition hop      correct      stale irrelevant     bridge      other
+rebuild   1hop      100.0%       0.0%       0.0%       0.0%       0.0%
+rebuild   2hop      100.0%       0.0%       0.0%       0.0%       0.0%
+padding   1hop      100.0%       0.0%       0.0%       0.0%       0.0%
+padding   2hop       76.3%       0.0%       0.0%      14.7%       9.0%
+R0        1hop       97.7%       0.0%       1.7%       0.0%       0.6%
+R0        2hop       45.8%       0.0%      26.6%      19.2%       8.5%
+R1        1hop      100.0%       0.0%       0.0%       0.0%       0.0%
+R1        2hop       82.5%       7.3%       0.6%       6.8%       2.8%
+R4        1hop       94.4%       5.6%       0.0%       0.0%       0.0%
+R4        2hop       41.2%      42.4%       1.7%      11.9%       2.8%
+R16       1hop       94.9%       5.1%       0.0%       0.0%       0.0%
+R16       2hop       31.6%      48.6%       1.7%      15.3%       2.8%
+R32       1hop       98.3%       1.1%       0.0%       0.0%       0.6%
+R32       2hop       51.4%      36.7%       0.0%       8.5%       3.4%
+
+CONTRASTS on screened pairs (paired bootstrap over pairs, 95% CI)
+  H1  D = [Acc(2hop,R1)-Acc(2hop,R32)] - [Acc(1hop,R1)-Acc(1hop,R32)]    +0.294  [+0.209, +0.379]
+      2-hop drop R1 -> R32                                               +0.311  [+0.226, +0.395]
+      1-hop drop R1 -> R32                                               +0.017  [+0.000, +0.040]
+      D with R16 as the endpoint                                         +0.458  [+0.367, +0.542]
+  H2  I(1hop) = Acc(padding) - Acc(R0)                                   +0.023  [+0.006, +0.045]
+  H2  I(2hop) = Acc(padding) - Acc(R0)                                   +0.305  [+0.226, +0.384]
+      2-hop: Acc(rebuild) - Acc(padding)                                 +0.237  [+0.175, +0.299]
+
+POSITION: accuracy by number of corrections after the latest relevant one (screened, R1/R4/R16 pooled)
+  pooled
+    after=0 (last)  n= 121  1-hop  97.5%   2-hop  49.6%
+    after=1-3       n= 139  1-hop  95.7%   2-hop  29.5%
+    after=4-15      n= 174  1-hop  94.3%   2-hop  55.2%
+    after=16-31     n=  97  1-hop 100.0%   2-hop  80.4%
+  R1 only
+    after=0 (last)  n=   6  1-hop 100.0%   2-hop  83.3%
+    after=1-3       n=  16  1-hop 100.0%   2-hop  75.0%
+    after=4-15      n=  68  1-hop 100.0%   2-hop  82.4%
+    after=16-31     n=  87  1-hop 100.0%   2-hop  83.9%
+  R4 only
+    after=0 (last)  n=  18  1-hop  94.4%   2-hop  72.2%
+    after=1-3       n=  52  1-hop 100.0%   2-hop  36.5%
+    after=4-15      n=  97  1-hop  90.7%   2-hop  37.1%
+    after=16-31     n=  10  1-hop 100.0%   2-hop  50.0%
+
+BY SCHEMA (screened): 2-hop accuracy
+  schema                          n  padding       R0       R1       R4      R16      R32
+  Team-Office-City               49    63.3%    32.7%    83.7%    30.6%    20.4%    40.8%
+  Project-Analyst-Department     56    78.6%    60.7%    73.2%    32.1%    25.0%    53.6%
+  Product-Vendor-Region          72    83.3%    43.1%    88.9%    55.6%    44.4%    56.9%
+
+BY KB (screened): n, then 1-hop / 2-hop accuracy at R1 and R32
+  kb0: n= 21  R1 100.0% /  85.7%   R32  95.2% /  33.3%
+  kb1: n= 20  R1 100.0% /  85.0%   R32 100.0% /  50.0%
+  kb2: n= 13  R1 100.0% /  76.9%   R32 100.0% /  38.5%
+  kb3: n= 20  R1 100.0% /  65.0%   R32  95.0% /  60.0%
+  kb4: n= 20  R1 100.0% /  85.0%   R32  95.0% /  30.0%
+  kb5: n= 18  R1 100.0% /  88.9%   R32 100.0% /  66.7%
+  kb6: n= 14  R1 100.0% /  92.9%   R32 100.0% /  57.1%
+  kb7: n= 16  R1 100.0% /  75.0%   R32 100.0% /  50.0%
+  kb8: n= 15  R1 100.0% /  80.0%   R32 100.0% /  66.7%
+  kb9: n= 20  R1 100.0% /  90.0%   R32 100.0% /  65.0%

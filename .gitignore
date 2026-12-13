@@ -1,0 +1,20 @@
+# Whitelist: everything is ignored unless listed below.
+*
+!.gitignore
+!README.md
+!requirements.txt
+!generate_dataset.py
+!generate_upstream.py
+!run_inference.py
+!analyze.py
+!analyze_upstream.py
+!data/
+!data/main/
+!data/upstream/
+!data/main/contexts.jsonl.gz
+!data/main/results_llama33_70b.jsonl
+!data/upstream/contexts.jsonl.gz
+!data/upstream/results_llama33_70b.jsonl
+!results/
+!results/analysis_llama33_70b.txt
+!results/analysis_upstream_llama33_70b.txt

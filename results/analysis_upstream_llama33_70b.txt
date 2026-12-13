@@ -1,0 +1,93 @@
+pairs: 300 | complete in all conditions: 300 | passing the pair-level screen: 170 (56.7%)
+rebuild accuracy on all complete pairs: 1-hop 100.0%, 2-hop 56.7%
+
+ALL COMPLETE PAIRS, 1hop, n=300
+condition      correct        stale   irrelevant        other
+rebuild         100.0%         0.0%         0.0%         0.0%
+padding          99.7%         0.0%         0.0%         0.3%
+R0               99.7%         0.0%         0.0%         0.3%
+R1               99.7%         0.3%         0.0%         0.0%
+R2               98.3%         1.7%         0.0%         0.0%
+R3               99.0%         0.7%         0.0%         0.3%
+R4               98.3%         1.0%         0.0%         0.7%
+R8               95.0%         5.0%         0.0%         0.0%
+R16              89.3%        10.3%         0.3%         0.0%
+
+ALL COMPLETE PAIRS, 2hop, n=300
+condition      correct        stale   irrelevant       bridge bridge_stale        other
+rebuild          56.7%         0.0%         0.0%        25.0%         0.0%        18.3%
+padding          57.0%         0.0%         0.0%        25.7%         0.0%        17.3%
+R0               50.3%         0.0%         3.7%        29.0%         0.0%        17.0%
+R1               50.0%         4.7%         5.7%        14.7%         0.0%        25.0%
+R2               24.7%         3.7%         3.7%        39.3%         2.7%        26.0%
+R3               21.7%         3.7%         3.7%        45.0%         3.7%        22.3%
+R4               13.3%         7.7%         3.7%        52.7%         3.7%        19.0%
+R8                9.7%         6.3%         4.0%        57.0%         8.3%        14.7%
+R16              16.7%        14.3%         4.7%        43.3%        11.7%         9.3%
+
+SCREENED PAIRS (main analysis), 1hop, n=170
+condition      correct        stale   irrelevant        other
+rebuild         100.0%         0.0%         0.0%         0.0%
+padding         100.0%         0.0%         0.0%         0.0%
+R0              100.0%         0.0%         0.0%         0.0%
+R1               99.4%         0.6%         0.0%         0.0%
+R2               97.6%         2.4%         0.0%         0.0%
+R3               99.4%         0.6%         0.0%         0.0%
+R4               98.2%         1.2%         0.0%         0.6%
+R8               95.9%         4.1%         0.0%         0.0%
+R16              89.4%        10.6%         0.0%         0.0%
+
+SCREENED PAIRS (main analysis), 2hop, n=170
+condition      correct        stale   irrelevant       bridge bridge_stale        other
+rebuild         100.0%         0.0%         0.0%         0.0%         0.0%         0.0%
+padding          85.9%         0.0%         0.0%         7.1%         0.0%         7.1%
+R0               74.1%         0.0%         4.1%        11.8%         0.0%        10.0%
+R1               59.4%         7.1%         4.7%        10.0%         0.0%        18.8%
+R2               35.3%         3.5%         4.7%        32.9%         2.4%        21.2%
+R3               30.0%         5.9%         4.1%        40.6%         2.4%        17.1%
+R4               20.6%         9.4%         4.1%        44.1%         4.7%        17.1%
+R8               14.1%         7.6%         5.3%        48.2%        11.2%        13.5%
+R16              22.4%        17.1%         6.5%        38.2%        10.6%         5.3%
+
+CONTRASTS on screened pairs (mean of per-pair values +/- 1.96 SE, 95% CI)
+  D = [Acc(2hop,R1)-Acc(2hop,R16)] - [Acc(1hop,R1)-Acc(1hop,R16)]    +0.271  [+0.174, +0.367]
+    2-hop drop R1 -> R16                                             +0.371  [+0.282, +0.460]
+    1-hop drop R1 -> R16                                             +0.100  [+0.052, +0.148]
+  2-hop drop R0 -> R1                                                +0.147  [+0.058, +0.236]
+  2-hop drop R1 -> R2                                                +0.241  [+0.160, +0.322]
+  2-hop drop R2 -> R4                                                +0.147  [+0.068, +0.226]
+  2-hop drop R4 -> R16                                               -0.018  [-0.097, +0.061]
+  2-hop drop rebuild -> R0                                           +0.259  [+0.193, +0.325]
+  2-hop drop rebuild -> padding                                      +0.141  [+0.089, +0.194]
+  H2  I(2hop) = Acc(padding) - Acc(R0)                               +0.118  [+0.043, +0.192]
+  H2  I(1hop) = Acc(padding) - Acc(R0)                               +0.000  [+0.000, +0.000]
+
+POSITION of the latest relevant correction (screened)
+  R1             last in pile  n=   6  1-hop 100.0%   2-hop  33.3%   2-hop bridge   0.0%
+  R1             not last      n= 164  1-hop  99.4%   2-hop  60.4%   2-hop bridge  10.4%
+  R2             last in pile  n=  11  1-hop  90.9%   2-hop  45.5%   2-hop bridge  36.4%
+  R2             not last      n= 159  1-hop  98.1%   2-hop  34.6%   2-hop bridge  32.7%
+  R3             last in pile  n=  13  1-hop 100.0%   2-hop  53.8%   2-hop bridge  23.1%
+  R3             not last      n= 157  1-hop  99.4%   2-hop  28.0%   2-hop bridge  42.0%
+  R4             last in pile  n=  26  1-hop 100.0%   2-hop  38.5%   2-hop bridge  42.3%
+  R4             not last      n= 144  1-hop  97.9%   2-hop  17.4%   2-hop bridge  44.4%
+  R8             last in pile  n=  36  1-hop 100.0%   2-hop  27.8%   2-hop bridge  47.2%
+  R8             not last      n= 134  1-hop  94.8%   2-hop  10.4%   2-hop bridge  48.5%
+  R16            last in pile  n=  78  1-hop 100.0%   2-hop  44.9%   2-hop bridge  32.1%
+  R16            not last      n=  92  1-hop  80.4%   2-hop   3.3%   2-hop bridge  43.5%
+  R2-R16 pooled  last in pile  n= 164  1-hop  99.4%   2-hop  40.9%   2-hop bridge  36.6%
+  R2-R16 pooled  not last      n= 686  1-hop  95.3%   2-hop  20.6%   2-hop bridge  41.8%
+
+Given a correct 1-hop answer, how often is the 2-hop answer correct? (screened)
+  R0   1-hop correct on 170/170; of those, 2-hop correct  74.1%
+  R1   1-hop correct on 169/170; of those, 2-hop correct  59.8%
+  R2   1-hop correct on 166/170; of those, 2-hop correct  35.5%
+  R3   1-hop correct on 169/170; of those, 2-hop correct  30.2%
+  R4   1-hop correct on 167/170; of those, 2-hop correct  21.0%
+  R8   1-hop correct on 163/170; of those, 2-hop correct  14.7%
+  R16  1-hop correct on 152/170; of those, 2-hop correct  25.0%
+
+BY SCHEMA (screened): 2-hop accuracy
+  Team-Office-City             n= 43 R0:  81% R1:  51% R2:  19% R3:  26% R4:   7% R8:   9% R16:  12%
+  Project-Analyst-Department   n= 42 R0:  60% R1:  36% R2:  14% R3:  12% R4:  12% R8:   5% R16:  19%
+  Product-Vendor-Region        n= 85 R0:  78% R1:  75% R2:  54% R3:  41% R4:  32% R8:  21% R16:  29%
